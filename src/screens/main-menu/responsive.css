@@ -1,0 +1,43 @@
+@media (max-width: 600px) {
+  :root { --panel-width: min(42vw, 260px); }
+  .left-panel { min-width: 0; padding: 42px 32px; }
+  .play-panel { min-width: 0; padding: 78px 22px 28px; }
+  .map-card {
+    grid-template-columns: minmax(64px, min(34%, clamp(58px, 18vw, 104px))) minmax(0,1fr);
+    min-height: 0;
+    gap: 10px;
+    padding: 10px;
+  }
+  .map-card-thumb { height: auto; aspect-ratio: 16 / 9; }
+  .map-card-copy { height: auto; min-height: 0; }
+  .map-card.locked .map-card-copy { display: flex; }
+  .map-card-title { font-size: 19px; }
+  .map-card-desc { margin-top: 6px; font-size: 11px; line-height: 1.3; -webkit-line-clamp: 2; }
+  .map-preview { height: 140px; }
+  .selected-map-title { font-size: 28px; }
+  .game-title { font-size: 46px; }
+  .session-id { top: 18px; right: 18px; }
+  .play-actions { left: 22px; right: 22px; bottom: 18px; }
+
+  .social-dock { right: 14px; bottom: 14px; gap: 8px; }
+  .social-item { width: 40px; height: 42px; }
+  .social-item::before { height: 40px; }
+  .social-item.is-open { width: min(230px, calc(100vw - 28px)); }
+  .social-icon-button { width: 40px; height: 42px; }
+  .social-icon-button svg,
+  .social-icon-button .social-pixel-icon { width: 30px; height: 30px; }
+  .social-label { height: 42px; font-size: 12px; right: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .left-panel { animation-duration: 1ms; }
+  .menu-stage.playing .left-panel,
+  .menu-stage.playing .play-panel,
+  .menu-stage.closing .left-panel,
+  .menu-stage.closing .play-panel { transition-duration: 1ms; }
+  .back-button { transition-duration: 1ms; }
+  .menu-stage.playing .map-card { animation-duration: 1ms; }
+  .social-item,
+  .social-item::before,
+  .social-label { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}

@@ -1,0 +1,26 @@
+/* Базовая кнопка PIBS Sandbox: текст без подложки, рамки и скругления. */
+.ui-button {
+  min-width: 190px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  text-align: left;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.ui-button--muted { color: var(--muted); opacity: 1; }
+.ui-button:focus-visible {
+  outline: 1px solid var(--white);
+  outline-offset: 5px;
+}
+.ui-button:disabled { cursor: default; }
+
+/* Имена из утверждённого прототипа оставлены как экранные модификаторы. */
+.menu-button { min-width: 190px; min-height: 30px; font-size: 21px; }
+.modal-confirm { min-width: 120px; min-height: 36px; font-size: 17px; text-align: center; }
+.launch-map-button { min-width: 0; min-height: 28px; font-size: 18px; text-align: center; }

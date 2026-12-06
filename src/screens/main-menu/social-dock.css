@@ -1,0 +1,107 @@
+/* Social shortcuts: the icon stays anchored while its color-matched plate grows left. */
+.social-dock {
+  position: absolute;
+  z-index: 10;
+  right: 26px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 0s linear;
+}
+.menu-stage.playing .social-dock,
+.menu-stage.closing .social-dock {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 130ms ease, visibility 0s linear 130ms;
+}
+.social-item {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 44px;
+  overflow: visible;
+  pointer-events: auto;
+  transition: width 230ms cubic-bezier(.2,.7,.2,1);
+}
+.social-item:not(.is-open) { transition-duration: 115ms; }
+.social-item::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 1px;
+  right: 0;
+  width: 8px;
+  height: 42px;
+  opacity: 0;
+  transition: width 230ms cubic-bezier(.2,.7,.2,1), opacity 90ms ease;
+}
+.social-item:not(.is-open)::before { transition-duration: 115ms, 90ms; }
+.social-item.social-tiktok::before { background: #111111; }
+.social-item.social-telegram::before { background: #229ED9; }
+.social-item.is-open { width: 254px; }
+.social-item.is-open::before { width: 100%; opacity: 1; }
+.social-icon-button {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.social-icon-button svg,
+.social-icon-button .social-pixel-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+  transform-origin: 50% 50%;
+  animation: social-icon-sway 2.45s ease-in-out infinite;
+}
+.social-label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 14px;
+  right: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 90ms ease, visibility 0s linear 90ms;
+}
+.social-item.social-tiktok .social-label { color: #eeeeee; }
+.social-item.is-open .social-label {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 100ms ease 175ms, visibility 0s linear 175ms;
+}
+@keyframes social-icon-sway {
+  0%, 100% { transform: translateX(-2px) rotate(-3deg); }
+  50% { transform: translateX(2px) rotate(3deg); }
+}
+.social-item.social-telegram .social-icon-button svg,
+.social-item.social-telegram .social-icon-button .social-pixel-icon { animation-delay: -1.05s; }
+.social-icon-button:focus-visible { outline: 1px solid #eeeeee; outline-offset: 3px; }
