@@ -1,0 +1,12 @@
+/* Дизайн-токены PIBS Sandbox — единый источник цвета/прозрачности/размеров.
+   Меняешь здесь — обновляется весь UI. */
+:root {
+  --white: #eeeeee;
+  --muted: rgba(238, 238, 238, .58);
+  --panel: rgba(0, 0, 0, .7);
+  --panel-blur: 5px;
+  --panel-width: min(440px, 42vw);
+  --slide-duration: 680ms;
+  --font-pixel: "Pixelify Sans", "Courier New", monospace;
+  --font-ui: Arial, Helvetica, sans-serif;
+}

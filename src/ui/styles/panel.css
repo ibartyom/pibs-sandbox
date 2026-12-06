@@ -1,0 +1,9 @@
+/* Универсальная полупрозрачная панель PIBS Sandbox. */
+.ui-panel {
+  background: var(--panel);
+  color: var(--white);
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+}
+.ui-panel--right { right: 0; }
+.ui-panel--left { left: 0; }

@@ -1,0 +1,43 @@
+.session-id {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  right: 26px;
+  color: rgba(238, 238, 238, .62);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .45px;
+  user-select: text;
+  transition: opacity 140ms ease;
+}
+.menu-stage.playing .session-id { display: none !important; }
+.back-button {
+  position: fixed;
+  z-index: 4;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--white);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.back-button svg { display: block; width: 17px; height: 17px; flex: none; }
+.menu-stage.playing ~ .back-button {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 180ms;
+}
