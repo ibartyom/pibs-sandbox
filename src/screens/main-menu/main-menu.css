@@ -334,3 +334,17 @@ body.modal-open .left-panel { background: rgba(0, 0, 0, .12); }
 .favorite-map-button[aria-pressed="true"] svg path { fill: currentColor; }
 .launch-map-button:focus-visible,
 .favorite-map-button:focus-visible { outline: 1px solid var(--white); outline-offset: 5px; }
+
+/* Статичная миниатюра карты вместо заглушки загрузки. */
+.map-card-thumb.has-thumbnail,
+.map-preview.has-thumbnail {
+  background-color: #292929;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+}
+.map-card-thumb.has-thumbnail::before,
+.map-preview.has-thumbnail::before {
+  content: none;
+}

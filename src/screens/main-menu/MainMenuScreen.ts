@@ -2,8 +2,9 @@ import { mountMenuScene, type MenuSceneHandle } from '../../features/menu-scene/
 import { alerts, createButton, createPanel } from '@ui';
 import { attachMapListLayout } from './MapListLayout';
 import { createMapCard } from './MapCard';
-import { arenaDescription, mainMenuMaps } from './menuData';
+import { travinkiDescription, mainMenuMaps } from './menuData';
 import { createSocialDock } from './SocialDock';
+import { mapThumbnailUrl, travinkiMap } from '../../phy6';
 
 const backIcon = `
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -28,7 +29,10 @@ export class MainMenuScreen {
   private cleanupLayout: (() => void) | null = null;
   private cleanupSocial: (() => void) | null = null;
 
-  constructor(private readonly root: HTMLElement) {}
+  constructor(
+    private readonly root: HTMLElement,
+    private readonly options: { onPlayMap?: () => void } = {},
+  ) {}
 
   mount() {
     this.root.replaceChildren();
@@ -67,6 +71,7 @@ export class MainMenuScreen {
 
     this.root.append(stage, backButton);
     this.truncateFirstDescription(mapList);
+    this.showMapThumbnails(mapList, playPanel.element);
     this.cleanupLayout = attachMapListLayout({ mapList, playPanel: playPanel.element, backButton });
 
     const openMapSelection = () => {
@@ -153,16 +158,20 @@ export class MainMenuScreen {
     return { element: panel, playButton };
   }
 
-  private createPlayPanel(): { element: HTMLElement; favoriteButton: HTMLButtonElement } {
+  private createPlayPanel(): {
+    element: HTMLElement;
+    favoriteButton: HTMLButtonElement;
+    launchButton: HTMLButtonElement;
+  } {
     const panel = createPanel({ side: 'right', className: 'play-panel', ariaLabel: 'Выбранная карта' });
     const preview = document.createElement('div');
     preview.className = 'map-preview';
     preview.setAttribute('role', 'img');
-    preview.setAttribute('aria-label', 'Бесконечно прокручивающийся вид арены');
+    preview.setAttribute('aria-label', 'Вид карты «Травинки»');
 
     const title = document.createElement('h2');
     title.className = 'selected-map-title';
-    title.textContent = 'Арена';
+    title.textContent = 'Травинки';
 
     const author = document.createElement('a');
     author.className = 'map-author';
@@ -172,12 +181,16 @@ export class MainMenuScreen {
 
     const description = document.createElement('p');
     description.className = 'selected-map-desc ui-scrollbox';
-    description.textContent = arenaDescription;
+    description.textContent = travinkiDescription;
 
     const actions = document.createElement('div');
     actions.className = 'play-actions';
     actions.setAttribute('aria-label', 'Действия с картой');
-    const launchButton = createButton({ label: 'Играть на карте', className: 'launch-map-button' });
+    const launchButton = createButton({
+      label: 'Играть на карте',
+      className: 'launch-map-button',
+      onClick: () => this.options.onPlayMap?.(),
+    });
     const favoriteButton = document.createElement('button');
     favoriteButton.type = 'button';
     favoriteButton.className = 'favorite-map-button';
@@ -187,7 +200,29 @@ export class MainMenuScreen {
     actions.append(launchButton, favoriteButton);
 
     panel.append(preview, title, author, description, actions);
-    return { element: panel, favoriteButton };
+    return { element: panel, favoriteButton, launchButton };
+  }
+
+  /**
+   * Статичная миниатюра карты в обоих окошках — карточке и панели выбора.
+   * Заглушка с миганием остаётся, пока картинка не готова.
+   */
+  private showMapThumbnails(mapList: HTMLElement, playPanel: HTMLElement) {
+    const targets = [
+      mapList.querySelector<HTMLElement>('.map-card-thumb'),
+      playPanel.querySelector<HTMLElement>('.map-preview'),
+    ].filter((el): el is HTMLElement => el !== null);
+    if (targets.length === 0) return;
+
+    mapThumbnailUrl(travinkiMap)
+      .then((url) => {
+        if (this.destroyed) return;
+        for (const target of targets) {
+          target.style.backgroundImage = `url("${url}")`;
+          target.classList.add('has-thumbnail');
+        }
+      })
+      .catch((error: unknown) => console.error('Не удалось построить миниатюру карты', error));
   }
 
   private truncateFirstDescription(mapList: HTMLElement) {

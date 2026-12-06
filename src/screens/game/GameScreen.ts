@@ -1,9 +1,12 @@
-import { GameRuntime } from '../../game/core/GameRuntime';
-import { depthsMap } from '../../game/maps/depths/DepthsMap';
+import { Engine, travinkiMap } from '../../phy6';
 
-/** DOM adapter only. All map drawing lives under src/game. */
+/**
+ * Игровой экран — только DOM-обёртка вокруг canvas.
+ * Всю отрисовку и слои карты ведёт движок phy6 (см. src/phy6).
+ * Выхода обратно в меню пока нет — он появится позже.
+ */
 export class GameScreen {
-  private runtime: GameRuntime | null = null;
+  private engine: Engine | null = null;
 
   constructor(private readonly root: HTMLElement) {}
 
@@ -16,17 +19,17 @@ export class GameScreen {
     const canvas = document.createElement('canvas');
     canvas.className = 'game-world-canvas';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `Карта «${depthsMap.name}»`);
+    canvas.setAttribute('aria-label', `Карта «${travinkiMap.name}»`);
 
     screen.append(canvas);
     this.root.append(screen);
 
-    this.runtime = new GameRuntime(canvas, depthsMap);
-    this.runtime.start();
+    this.engine = new Engine(canvas, travinkiMap);
+    this.engine.start();
 
     return () => {
-      this.runtime?.destroy();
-      this.runtime = null;
+      this.engine?.destroy();
+      this.engine = null;
       this.root.replaceChildren();
     };
   }
