@@ -2,7 +2,7 @@ import { mountMenuScene, type MenuSceneHandle } from '../../features/menu-scene/
 import { alerts, createButton, createPanel } from '@ui';
 import { attachMapListLayout } from './MapListLayout';
 import { createMapCard } from './MapCard';
-import { arenaDescription, mainMenuMaps } from './menuData';
+import { depthsDescription, mainMenuMaps } from './menuData';
 import { createSocialDock } from './SocialDock';
 
 const backIcon = `
@@ -21,6 +21,10 @@ const verifiedIcon = `
     <path d="m4.5 8.1 2.2 2.1 4.7-4.7" fill="none" stroke="#202020" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
   </svg>`;
 
+export interface MainMenuScreenOptions {
+  onLaunchMap: () => void;
+}
+
 export class MainMenuScreen {
   private closeTimer: number | null = null;
   private scene: MenuSceneHandle | null = null;
@@ -28,7 +32,10 @@ export class MainMenuScreen {
   private cleanupLayout: (() => void) | null = null;
   private cleanupSocial: (() => void) | null = null;
 
-  constructor(private readonly root: HTMLElement) {}
+  constructor(
+    private readonly root: HTMLElement,
+    private readonly options: MainMenuScreenOptions,
+  ) {}
 
   mount() {
     this.root.replaceChildren();
@@ -86,8 +93,10 @@ export class MainMenuScreen {
         this.closeTimer = null;
       }, 240);
     };
+    const launchMap = () => this.options.onLaunchMap();
     leftPanel.playButton.addEventListener('click', openMapSelection);
     backButton.addEventListener('click', closeMapSelection);
+    playPanel.launchButton.addEventListener('click', launchMap);
 
     const onEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || document.querySelector('.ui-alert-layer.open')) return;
@@ -112,6 +121,7 @@ export class MainMenuScreen {
       document.removeEventListener('keydown', onEscape);
       leftPanel.playButton.removeEventListener('click', openMapSelection);
       backButton.removeEventListener('click', closeMapSelection);
+      playPanel.launchButton.removeEventListener('click', launchMap);
       this.destroy();
     };
   }
@@ -153,16 +163,20 @@ export class MainMenuScreen {
     return { element: panel, playButton };
   }
 
-  private createPlayPanel(): { element: HTMLElement; favoriteButton: HTMLButtonElement } {
+  private createPlayPanel(): {
+    element: HTMLElement;
+    launchButton: HTMLButtonElement;
+    favoriteButton: HTMLButtonElement;
+  } {
     const panel = createPanel({ side: 'right', className: 'play-panel', ariaLabel: 'Выбранная карта' });
     const preview = document.createElement('div');
     preview.className = 'map-preview';
     preview.setAttribute('role', 'img');
-    preview.setAttribute('aria-label', 'Бесконечно прокручивающийся вид арены');
+    preview.setAttribute('aria-label', 'Предпросмотр карты «Глубина»');
 
     const title = document.createElement('h2');
     title.className = 'selected-map-title';
-    title.textContent = 'Арена';
+    title.textContent = 'Глубина';
 
     const author = document.createElement('a');
     author.className = 'map-author';
@@ -172,7 +186,7 @@ export class MainMenuScreen {
 
     const description = document.createElement('p');
     description.className = 'selected-map-desc ui-scrollbox';
-    description.textContent = arenaDescription;
+    description.textContent = depthsDescription;
 
     const actions = document.createElement('div');
     actions.className = 'play-actions';
@@ -187,7 +201,7 @@ export class MainMenuScreen {
     actions.append(launchButton, favoriteButton);
 
     panel.append(preview, title, author, description, actions);
-    return { element: panel, favoriteButton };
+    return { element: panel, launchButton, favoriteButton };
   }
 
   private truncateFirstDescription(mapList: HTMLElement) {

@@ -5,12 +5,12 @@ export interface MapCardData {
   ariaLabel?: string;
 }
 
-export const arenaDescription = 'Выходи на арену и устрой такой беспредел, чтобы трибуны взорвались от восторга! Зрители уже на местах, да и бойцы не прочь помять друг другу кабины, уф! Спокойно отсюда уже точно никто не уйдет. Кстати, между нами девочками, это первая карта в PIBS Sandbox, так что покажи всем, на что способен';
+export const depthsDescription = 'Холодный зал, спрятанный глубоко под землёй. Чёрно-белый кафель уходит в темноту, а над пустой площадкой провисают тяжёлые цепи. Здесь нет дверей, трибун и правил — только простор для экспериментов.';
 
 export const mainMenuMaps: readonly MapCardData[] = [
   {
-    title: 'Арена',
-    description: arenaDescription,
+    title: 'Глубина',
+    description: depthsDescription,
   },
   {
     title: 'Скоро...',

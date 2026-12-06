@@ -1,0 +1,30 @@
+export const depthsPalette = {
+  void: '#030507',
+  ceiling: '#07090d',
+  wallDeep: '#0d1116',
+  wall: '#171d24',
+  wallLifted: '#202832',
+  mortar: '#0a0e13',
+  damp: '#101820',
+  coldGlow: '#71808a',
+
+  floorDark: '#11161c',
+  floorDarkLifted: '#192027',
+  floorLight: '#78858a',
+  floorLightLifted: '#909b9e',
+  grout: '#080c10',
+  groutHighlight: '#354047',
+
+  metalDeep: '#11161a',
+  metal: '#3c474e',
+  metalLight: '#78858a',
+  rustDark: '#3a251d',
+  rust: '#704532',
+  rustLight: '#9a6345',
+
+  woodDeep: '#120d0b',
+  wood: '#2b1c16',
+  woodLight: '#4a3022',
+  foreground: '#080a0c',
+  foregroundLifted: '#111418',
+} as const;

@@ -9,6 +9,7 @@ import './screens/main-menu/main-menu.css';
 import './screens/main-menu/menu-hud.css';
 import './screens/main-menu/social-dock.css';
 import './screens/main-menu/responsive.css';
+import './screens/game/game.css';
 import { App } from './app/App';
 
 const root = document.querySelector<HTMLElement>('#app');
