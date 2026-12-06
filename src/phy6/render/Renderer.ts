@@ -1,10 +1,10 @@
 import type { Viewport } from './Camera';
-import { resolveInternalSize, type PixelizationLevel } from './Pixelizer';
+import { PIXEL_SIZE_CSS, resolveInternalSize } from './Pixelizer';
 
 /**
  * Рендерер phy6: владелец canvas и его контекста.
- * Отвечает только за поверхность кадра — размер под пикселизацию,
- * очистку и подготовку контекста к отрисовке слоёв.
+ * Отвечает за поверхность кадра — размер под пикселизацию и подготовку
+ * контекста. Сцену слои рисуют в отдельный буфер, а освещение — уже сюда.
  */
 export class Renderer {
   private currentViewport: Viewport | null = null;
@@ -15,9 +15,9 @@ export class Renderer {
     return this.currentViewport;
   }
 
-  /** Подгоняет внутреннее разрешение под CSS-размер и уровень пикселизации. */
-  resize(cssWidth: number, cssHeight: number, level: PixelizationLevel): Viewport {
-    const { width, height } = resolveInternalSize(cssWidth, cssHeight, level);
+  /** Подгоняет внутреннее разрешение под CSS-размер экрана. */
+  resize(cssWidth: number, cssHeight: number): Viewport {
+    const { width, height } = resolveInternalSize(cssWidth, cssHeight);
     if (this.canvas.width !== width) this.canvas.width = width;
     if (this.canvas.height !== height) this.canvas.height = height;
 
@@ -26,18 +26,19 @@ export class Renderer {
       height,
       cssWidth,
       cssHeight,
-      pixelScale: cssHeight > 0 ? cssHeight / height : 1,
+      pixelScale: PIXEL_SIZE_CSS,
     };
     return this.currentViewport;
   }
 
-  /** Готовит контекст к кадру: без сглаживания, в экранных координатах. */
+  /** Готовит контекст кадра: без сглаживания, в координатах внутреннего разрешения. */
   beginFrame(): CanvasRenderingContext2D {
     const context = this.canvas.getContext('2d', { alpha: false });
     if (!context) throw new Error('Canvas 2D недоступен');
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.imageSmoothingEnabled = false;
-    context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    context.globalCompositeOperation = 'source-over';
+    context.globalAlpha = 1;
     return context;
   }
 }

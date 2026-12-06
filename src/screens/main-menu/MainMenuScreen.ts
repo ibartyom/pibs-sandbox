@@ -4,6 +4,7 @@ import { attachMapListLayout } from './MapListLayout';
 import { createMapCard } from './MapCard';
 import { travinkiDescription, mainMenuMaps } from './menuData';
 import { createSocialDock } from './SocialDock';
+import { mapThumbnailUrl, travinkiMap } from '../../phy6';
 
 const backIcon = `
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -70,6 +71,7 @@ export class MainMenuScreen {
 
     this.root.append(stage, backButton);
     this.truncateFirstDescription(mapList);
+    this.showMapThumbnails(mapList, playPanel.element);
     this.cleanupLayout = attachMapListLayout({ mapList, playPanel: playPanel.element, backButton });
 
     const openMapSelection = () => {
@@ -199,6 +201,28 @@ export class MainMenuScreen {
 
     panel.append(preview, title, author, description, actions);
     return { element: panel, favoriteButton, launchButton };
+  }
+
+  /**
+   * Статичная миниатюра карты в обоих окошках — карточке и панели выбора.
+   * Заглушка с миганием остаётся, пока картинка не готова.
+   */
+  private showMapThumbnails(mapList: HTMLElement, playPanel: HTMLElement) {
+    const targets = [
+      mapList.querySelector<HTMLElement>('.map-card-thumb'),
+      playPanel.querySelector<HTMLElement>('.map-preview'),
+    ].filter((el): el is HTMLElement => el !== null);
+    if (targets.length === 0) return;
+
+    mapThumbnailUrl(travinkiMap)
+      .then((url) => {
+        if (this.destroyed) return;
+        for (const target of targets) {
+          target.style.backgroundImage = `url("${url}")`;
+          target.classList.add('has-thumbnail');
+        }
+      })
+      .catch((error: unknown) => console.error('Не удалось построить миниатюру карты', error));
   }
 
   private truncateFirstDescription(mapList: HTMLElement) {

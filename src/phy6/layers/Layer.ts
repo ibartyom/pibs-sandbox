@@ -1,5 +1,11 @@
 import type { Viewport } from '../render/Camera';
 
+/** Служебные данные кадра, которые получает каждый слой. */
+export interface FrameInfo {
+  /** Время от старта карты, в секундах. */
+  readonly time: number;
+}
+
 /**
  * Один слой карты phy6.
  *
@@ -10,7 +16,12 @@ import type { Viewport } from '../render/Camera';
  */
 export interface Layer {
   readonly id: string;
-  render(context: CanvasRenderingContext2D, viewport: Viewport): void;
+  /**
+   * Вызывается при старте и при смене размера экрана: слой заранее
+   * готовит свои картинки под внутреннее разрешение.
+   */
+  prepare?(viewport: Viewport): void;
+  render(context: CanvasRenderingContext2D, viewport: Viewport, frame: FrameInfo): void;
 }
 
 /** Заливка всего кадра одним цветом — заготовка для однотонных слоёв. */

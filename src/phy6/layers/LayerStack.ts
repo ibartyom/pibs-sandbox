@@ -1,5 +1,5 @@
 import type { Viewport } from '../render/Camera';
-import type { Layer } from './Layer';
+import type { FrameInfo, Layer } from './Layer';
 
 /**
  * Стопка слоёв карты: порядок в массиве = порядок отрисовки.
@@ -43,9 +43,14 @@ export class LayerStack {
     this.layers = [];
   }
 
-  render(context: CanvasRenderingContext2D, viewport: Viewport): void {
+  /** Подготовить слои под новый размер экрана. */
+  prepare(viewport: Viewport): void {
+    for (const layer of this.layers) layer.prepare?.(viewport);
+  }
+
+  render(context: CanvasRenderingContext2D, viewport: Viewport, frame: FrameInfo): void {
     for (const layer of this.layers) {
-      layer.render(context, viewport);
+      layer.render(context, viewport, frame);
     }
   }
 
