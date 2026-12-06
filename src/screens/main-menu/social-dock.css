@@ -2,8 +2,8 @@
 .social-dock {
   position: absolute;
   z-index: 10;
-  right: 26px;
-  bottom: 26px;
+  right: calc(26px + var(--safe-right));
+  bottom: calc(26px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
   align-items: flex-end;

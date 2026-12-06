@@ -1,32 +1,225 @@
-@media (max-width: 600px) {
-  :root { --panel-width: min(42vw, 260px); }
-  .left-panel { min-width: 0; padding: 42px 32px; }
-  .play-panel { min-width: 0; padding: 78px 22px 28px; }
-  .map-card {
-    grid-template-columns: minmax(64px, min(34%, clamp(58px, 18vw, 104px))) minmax(0,1fr);
-    min-height: 0;
-    gap: 10px;
-    padding: 10px;
-  }
-  .map-card-thumb { height: auto; aspect-ratio: 16 / 9; }
-  .map-card-copy { height: auto; min-height: 0; }
-  .map-card.locked .map-card-copy { display: flex; }
-  .map-card-title { font-size: 19px; }
-  .map-card-desc { margin-top: 6px; font-size: 11px; line-height: 1.3; -webkit-line-clamp: 2; }
-  .map-preview { height: 140px; }
-  .selected-map-title { font-size: 28px; }
-  .game-title { font-size: 46px; }
-  .session-id { top: 18px; right: 18px; }
-  .play-actions { left: 22px; right: 22px; bottom: 18px; }
+/*
+ * Responsive policy
+ * 1. Desktop/tablet keeps the approved composition.
+ * 2. A wide but short phone keeps the panels on the sides and scales everything by height.
+ * 3. Portrait phones move the right panel to the bottom: otherwise two side panels cannot
+ *    remain readable at the same time. The visual language itself stays unchanged.
+ */
 
-  .social-dock { right: 14px; bottom: 14px; gap: 8px; }
+/* Phones in landscape, split-screen windows and very short desktop windows. */
+@media (orientation: landscape) and (max-height: 620px) {
+  :root {
+    --panel-width: clamp(260px, 38dvw, 380px);
+    --slide-duration: 460ms;
+  }
+
+  .left-panel {
+    padding:
+      calc(16px + var(--safe-top))
+      24px
+      calc(16px + var(--safe-bottom))
+      calc(24px + var(--safe-left));
+  }
+  .brand-block { margin-bottom: clamp(18px, 6dvh, 34px); }
+  .game-title { font-size: clamp(26px, min(4.8dvw, 9dvh), 42px); }
+  .build-label { margin-top: 6px; font-size: clamp(9px, 2.8dvh, 11px); }
+  .menu-buttons { gap: clamp(8px, 3.4dvh, 16px); }
+  .menu-button { min-height: 24px; font-size: clamp(16px, 5.5dvh, 19px); }
+
+  .session-id {
+    top: calc(10px + var(--safe-top));
+    right: calc(12px + var(--safe-right));
+    font-size: 9px;
+  }
+  .back-button {
+    top: calc(10px + var(--safe-top));
+    left: calc(10px + var(--safe-left));
+    min-height: 38px;
+    padding: 0 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .back-button svg { width: 14px; height: 14px; }
+
+  .map-list {
+    top: calc(10px + var(--safe-top));
+    bottom: calc(10px + var(--safe-bottom));
+    gap: 8px;
+  }
+  .map-card {
+    grid-template-columns: minmax(64px, min(30%, 120px)) minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px;
+  }
+  .map-card-title { font-size: clamp(15px, 4.8dvh, 18px); }
+  .map-card-desc {
+    margin-top: 4px;
+    font-size: clamp(9px, 3dvh, 11px);
+    line-height: 1.25;
+    -webkit-line-clamp: 2;
+  }
+
+  .play-panel {
+    padding:
+      calc(12px + var(--safe-top))
+      calc(18px + var(--safe-right))
+      calc(12px + var(--safe-bottom))
+      18px;
+  }
+  .map-preview {
+    height: clamp(60px, 22dvh, 116px);
+    margin-bottom: clamp(8px, 2.5dvh, 14px);
+  }
+  .selected-map-title {
+    margin-bottom: 3px;
+    font-size: clamp(20px, 7dvh, 28px);
+  }
+  .map-author {
+    margin-bottom: clamp(6px, 2dvh, 10px);
+    font-size: 11px;
+    line-height: 13px;
+  }
+  .map-author svg { width: 12px; height: 12px; }
+  .selected-map-desc {
+    padding-right: 7px;
+    font-size: clamp(10px, 3.4dvh, 13px);
+    line-height: 1.35;
+  }
+  .play-actions { margin-top: clamp(6px, 2dvh, 10px); }
+  .launch-map-button { min-height: 22px; font-size: 14px; }
+  .favorite-map-button { width: 21px; height: 22px; margin-left: 9px; }
+  .favorite-map-button svg { width: 17px; height: 17px; }
+
+  .social-dock {
+    right: calc(10px + var(--safe-right));
+    bottom: calc(10px + var(--safe-bottom));
+    gap: 7px;
+  }
+  .social-item { width: 34px; height: 36px; }
+  .social-item::before { height: 34px; }
+  .social-item.is-open { width: min(220px, calc(100dvw - var(--safe-left) - var(--safe-right) - 20px)); }
+  .social-icon-button { width: 34px; height: 36px; }
+  .social-icon-button svg,
+  .social-icon-button .social-pixel-icon { width: 26px; height: 26px; }
+  .social-label { right: 38px; height: 36px; font-size: 11px; }
+
+  .ui-alert-layer {
+    padding:
+      calc(12px + var(--safe-top))
+      calc(12px + var(--safe-right))
+      calc(12px + var(--safe-bottom))
+      calc(12px + var(--safe-left));
+  }
+  .ui-alert {
+    width: min(380px, 100%);
+    max-height: 100%;
+    padding: 22px 26px 18px;
+    overflow-y: auto;
+  }
+  .ui-alert__title { margin-bottom: 12px; font-size: 22px; }
+  .ui-alert__message { margin-bottom: 18px; font-size: 13px; line-height: 1.4; }
+  .modal-confirm { min-height: 28px; font-size: 15px; }
+}
+
+/* Portrait phones: map cards above, selected map in a bottom panel. */
+@media (orientation: portrait) and (max-width: 700px) {
+  :root {
+    --panel-width: min(84dvw, 360px);
+    --portrait-panel-height: min(62dvh, 560px);
+  }
+
+  .left-panel {
+    padding:
+      calc(40px + var(--safe-top))
+      24px
+      calc(40px + var(--safe-bottom))
+      calc(24px + var(--safe-left));
+  }
+  .brand-block { margin-bottom: clamp(38px, 9dvh, 58px); }
+  .game-title { font-size: clamp(28px, 10dvw, 42px); }
+  .build-label { font-size: 10px; }
+  .menu-button { font-size: clamp(18px, 5dvw, 21px); }
+
+  .play-panel {
+    top: auto;
+    bottom: 0;
+    width: 100dvw;
+    height: var(--portrait-panel-height);
+    padding:
+      18px
+      calc(20px + var(--safe-right))
+      calc(18px + var(--safe-bottom))
+      calc(20px + var(--safe-left));
+    transform: translateY(100%);
+  }
+  .menu-stage.playing .play-panel { transform: translateY(0); }
+  .menu-stage.closing .play-panel { transform: translateY(0); }
+
+  .map-list {
+    top: calc(66px + var(--safe-top));
+    right: calc(12px + var(--safe-right));
+    bottom: calc(var(--portrait-panel-height) + 12px);
+    left: calc(12px + var(--safe-left)) !important;
+    width: auto !important;
+    min-height: 86px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 9px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 5px;
+    scroll-snap-type: x proximity;
+  }
+  .map-card {
+    flex: 0 0 min(78dvw, 300px);
+    grid-template-columns: minmax(72px, 34%) minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px;
+    scroll-snap-align: start;
+  }
+  .map-card-title { font-size: 18px; }
+  .map-card-desc { margin-top: 5px; font-size: 10px; line-height: 1.3; -webkit-line-clamp: 2; }
+
+  .map-preview { height: clamp(82px, 17dvh, 140px); margin-bottom: 12px; }
+  .selected-map-title { font-size: 27px; }
+  .map-author { margin-bottom: 11px; font-size: 12px; }
+  .selected-map-desc { font-size: 13px; line-height: 1.4; }
+  .play-actions { margin-top: 11px; }
+  .launch-map-button { font-size: 16px; }
+
+  .session-id {
+    top: calc(16px + var(--safe-top));
+    right: calc(16px + var(--safe-right));
+    font-size: 10px;
+  }
+  .back-button {
+    top: calc(12px + var(--safe-top));
+    left: calc(12px + var(--safe-left));
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .social-dock {
+    right: calc(14px + var(--safe-right));
+    bottom: calc(14px + var(--safe-bottom));
+    gap: 8px;
+  }
   .social-item { width: 40px; height: 42px; }
   .social-item::before { height: 40px; }
-  .social-item.is-open { width: min(230px, calc(100vw - 28px)); }
+  .social-item.is-open { width: min(230px, calc(100dvw - var(--safe-left) - var(--safe-right) - 28px)); }
   .social-icon-button { width: 40px; height: 42px; }
   .social-icon-button svg,
   .social-icon-button .social-pixel-icon { width: 30px; height: 30px; }
-  .social-label { height: 42px; font-size: 12px; right: 46px; }
+  .social-label { right: 46px; height: 42px; font-size: 12px; }
+}
+
+@media (orientation: portrait) and (max-width: 360px) {
+  :root { --panel-width: 100dvw; }
+  .left-panel {
+    padding-right: 20px;
+    padding-left: calc(20px + var(--safe-left));
+  }
+  .game-title { font-size: clamp(27px, 10dvw, 36px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

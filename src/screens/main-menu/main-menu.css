@@ -2,18 +2,39 @@
    Главная черта: rgba(0,0,0,.7) + blur(5px). */
 .left-panel,
 .play-panel {
-  position: absolute; top: 0; z-index: 2;
-  width: var(--panel-width); min-width: 340px; height: 100%;
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100%;
   will-change: transform;
   transition: transform var(--slide-duration) cubic-bezier(.22, .72, .2, 1);
 }
 .left-panel {
-  left: 0; display: flex; align-items: center;
-  padding: 64px 58px; transform: translateX(0); opacity: 1;
+  left: 0;
+  width: min(calc(var(--panel-width) + var(--safe-left)), 100vw);
+  width: min(calc(var(--panel-width) + var(--safe-left)), 100dvw);
+  display: flex;
+  align-items: center;
+  padding:
+    calc(64px + var(--safe-top))
+    58px
+    calc(64px + var(--safe-bottom))
+    calc(58px + var(--safe-left));
+  transform: translateX(0);
+  opacity: 1;
   animation: menu-intro 680ms cubic-bezier(.22, .72, .2, 1) both;
   transition: background-color 160ms ease, opacity 240ms ease;
 }
-.play-panel { right: 0; transform: translateX(100%); opacity: 0; }
+.play-panel {
+  right: 0;
+  width: min(calc(var(--panel-width) + var(--safe-right)), 100vw);
+  width: min(calc(var(--panel-width) + var(--safe-right)), 100dvw);
+  transform: translateX(100%);
+  opacity: 0;
+}
 /* The outgoing menu panel fades in place; it no longer slides away. */
 .menu-stage.playing .left-panel {
   transform: translateX(0);
@@ -50,20 +71,52 @@
   to { transform: translateX(-100%); }
 }
 body.modal-open .left-panel { background: rgba(0, 0, 0, .12); }
-.menu-content { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
-.brand-block { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 58px; }
-.game-title {
-  margin: 0; color: var(--white); font-family: var(--font-pixel);
-  font-size: clamp(38px, 3.8vw, 52px); line-height: 1; font-weight: 400; letter-spacing: 0; white-space: nowrap;
+.menu-content {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-.build-label { margin-top: 9px; color: rgba(238, 238, 238, .62); font-size: 12px; line-height: 1; letter-spacing: .3px; }
-.menu-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.brand-block {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 clamp(30px, 8dvh, 58px);
+}
+.game-title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-pixel);
+  font-size: clamp(28px, min(3.8dvw, 7.2dvh), 52px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.build-label {
+  margin-top: clamp(6px, 1.3dvh, 9px);
+  color: rgba(238, 238, 238, .62);
+  font-size: clamp(10px, 1.7dvh, 12px);
+  line-height: 1;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 3dvh, 22px);
+}
 
 .map-list {
   position: absolute;
   z-index: 3;
   left: 0;
-  top: 24px;
+  top: calc(24px + var(--safe-top));
+  bottom: calc(24px + var(--safe-bottom));
   width: 0;
   display: flex;
   flex-direction: column;
@@ -72,7 +125,15 @@ body.modal-open .left-panel { background: rgba(0, 0, 0, .12); }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 238, 238, .38) transparent;
+  overscroll-behavior: contain;
 }
+.map-list::-webkit-scrollbar { width: 4px; }
+.map-list::-webkit-scrollbar-track { background: transparent; }
+.map-list::-webkit-scrollbar-thumb { background: rgba(238, 238, 238, .38); }
 .menu-stage.playing .map-list {
   opacity: 1;
   visibility: visible;
@@ -168,11 +229,16 @@ body.modal-open .left-panel { background: rgba(0, 0, 0, .12); }
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  padding: 24px 34px 42px;
-  overflow-y: auto;
+  padding:
+    calc(24px + var(--safe-top))
+    calc(34px + var(--safe-right))
+    calc(24px + var(--safe-bottom))
+    34px;
+  overflow: hidden;
   color: var(--white);
 }
 .map-preview {
+  flex: none;
   width: 100%;
   height: clamp(150px, 22vh, 220px);
   margin: 0 0 22px;
@@ -221,14 +287,28 @@ body.modal-open .left-panel { background: rgba(0, 0, 0, .12); }
 }
 .map-author svg { position: relative; top: 1px; flex: none; }
 .selected-map-desc {
-  margin: 0; color: rgba(238,238,238,.82); font-size: 15px; line-height: 1.55;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 9px 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: rgba(238,238,238,.82);
+  font-size: 15px;
+  line-height: 1.55;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 238, 238, .42) rgba(238, 238, 238, .08);
+  overscroll-behavior: contain;
 }
+.selected-map-desc::-webkit-scrollbar { width: 5px; }
+.selected-map-desc::-webkit-scrollbar-track { background: rgba(238, 238, 238, .08); }
+.selected-map-desc::-webkit-scrollbar-thumb { background: rgba(238, 238, 238, .42); }
 .map-author:focus-visible { outline: 1px solid #73bfff; outline-offset: 4px; }
 .play-actions {
-  position: absolute;
-  left: 34px;
-  right: 34px;
-  bottom: 24px;
+  position: relative;
+  flex: none;
+  width: 100%;
+  margin-top: clamp(14px, 2.8dvh, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;

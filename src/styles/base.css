@@ -1,17 +1,63 @@
 * { box-sizing: border-box; }
-html, body { width: 100%; height: 100%; margin: 0; }
-body {
-  min-height: 100vh;
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   background: #202020;
+}
+html {
+  min-width: 100%;
+  min-height: 100%;
+  background: #202020;
+}
+body {
+  min-width: 100vw;
+  min-width: 100dvw;
+  min-height: 100vh;
+  min-height: 100dvh;
   color: var(--white);
   font-family: var(--font-ui);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
 }
-.menu-stage { position: fixed; inset: 0; overflow: hidden; isolation: isolate; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.menu-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  background: #202020;
+}
 .scene-canvas {
-  position: absolute; inset: 0; z-index: 0;
-  display: block; width: 100%; height: 100%;
-  image-rendering: pixelated; pointer-events: none;
-  opacity: 1; transition: opacity 190ms ease;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 190ms ease;
 }
 .menu-stage.playing .scene-canvas { opacity: 0; }
+
+/* Compact scrollbars used by descriptions and map lists when space is tight. */
+.ui-scrollbox {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 238, 238, .42) rgba(238, 238, 238, .08);
+  overscroll-behavior: contain;
+}
+.ui-scrollbox::-webkit-scrollbar { width: 5px; height: 5px; }
+.ui-scrollbox::-webkit-scrollbar-track { background: rgba(238, 238, 238, .08); }
+.ui-scrollbox::-webkit-scrollbar-thumb { background: rgba(238, 238, 238, .42); }
