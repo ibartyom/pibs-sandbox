@@ -29,7 +29,7 @@ class AlertService {
     layer.setAttribute('aria-modal', 'true');
 
     const dialog = document.createElement('div');
-    dialog.className = 'ui-alert';
+    dialog.className = 'ui-alert ui-scrollbox';
 
     const titleId = `ui-alert-title-${crypto.randomUUID()}`;
     const title = document.createElement('h2');

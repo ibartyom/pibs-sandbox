@@ -44,7 +44,7 @@ export class MainMenuScreen {
 
     const leftPanel = this.createMainPanel();
     const mapList = document.createElement('section');
-    mapList.className = 'map-list';
+    mapList.className = 'map-list ui-scrollbox';
     mapList.setAttribute('aria-label', 'Выбор карты');
     mainMenuMaps.forEach((map) => mapList.append(createMapCard(map)));
 
@@ -171,7 +171,7 @@ export class MainMenuScreen {
     author.addEventListener('click', (event) => event.preventDefault());
 
     const description = document.createElement('p');
-    description.className = 'selected-map-desc';
+    description.className = 'selected-map-desc ui-scrollbox';
     description.textContent = arenaDescription;
 
     const actions = document.createElement('div');

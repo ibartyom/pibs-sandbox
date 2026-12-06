@@ -5,7 +5,16 @@
   --muted: rgba(238, 238, 238, .58);
   --panel: rgba(0, 0, 0, .7);
   --panel-blur: 5px;
-  --panel-width: min(440px, 42vw);
+
+  /* iPhone Dynamic Island, camera cutouts and Android display notches. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* The panel remains the same composition, but can shrink before it overflows. */
+  --panel-width: clamp(300px, 42vw, 440px);
+  --panel-width: clamp(300px, 42dvw, 440px);
   --slide-duration: 680ms;
   --font-pixel: "Pixelify Sans", "Courier New", monospace;
   --font-ui: Arial, Helvetica, sans-serif;

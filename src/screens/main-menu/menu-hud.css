@@ -14,8 +14,8 @@
 .back-button {
   position: fixed;
   z-index: 4;
-  top: 24px;
-  left: 24px;
+  top: calc(24px + var(--safe-top));
+  left: calc(24px + var(--safe-left));
   display: inline-flex;
   align-items: center;
   gap: 11px;

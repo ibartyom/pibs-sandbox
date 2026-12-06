@@ -47,36 +47,63 @@ export async function mountMenuScene(canvas: HTMLCanvasElement): Promise<MenuSce
   let frameId = 0;
   let destroyed = false;
 
+  const readSafeInset = (name: '--safe-top' | '--safe-right' | '--safe-bottom' | '--safe-left') => {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return Number.parseFloat(value) || 0;
+  };
+
   const resize = () => {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    const bounds = canvas.getBoundingClientRect();
+    width = Math.max(1, bounds.width || window.innerWidth);
+    height = Math.max(1, bounds.height || window.innerHeight);
     pixelRatio = .25;
     canvas.width = Math.max(1, Math.round(width * pixelRatio));
     canvas.height = Math.max(1, Math.round(height * pixelRatio));
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     context.imageSmoothingEnabled = false;
 
-    const scale = clamp(height / 710, .84, 1.16);
-    state.table.scale = scale;
-    state.table.width = (assets.table.naturalWidth || 276) * scale;
-    state.table.height = (assets.table.naturalHeight || 156) * scale;
-    state.table.x = width * .65;
-    state.table.baseY = height * .88;
+    const safeTop = readSafeInset('--safe-top');
+    const safeRight = readSafeInset('--safe-right');
+    const safeBottom = readSafeInset('--safe-bottom');
+    const safeLeft = readSafeInset('--safe-left');
+    const usableWidth = Math.max(1, width - safeLeft - safeRight);
+    const usableHeight = Math.max(1, height - safeTop - safeBottom);
+    const compactLandscape = usableWidth > usableHeight && usableHeight <= 620;
+    const compactPortrait = usableHeight >= usableWidth && usableWidth <= 700;
+
+    // The original minimum scales were desktop-sized. On a short phone they made the
+    // character taller than the viewport. These branches preserve the proportions while
+    // deriving every size from the actually safe part of the screen.
+    let propScale = clamp(usableHeight / 710, .84, 1.16);
+    let personScale = clamp(usableHeight / 340, 1.7, 2.42);
+    if (compactLandscape) {
+      propScale = clamp(usableHeight / 520, .45, .92);
+      personScale = clamp(usableHeight / 260, .88, 1.85);
+    } else if (compactPortrait) {
+      propScale = clamp(usableWidth / 600, .48, .84);
+      personScale = clamp(usableWidth / 300, 1, 1.7);
+    }
+
+    state.table.scale = propScale;
+    state.table.width = (assets.table.naturalWidth || 276) * propScale;
+    state.table.height = (assets.table.naturalHeight || 156) * propScale;
+    state.table.x = safeLeft + usableWidth * .65;
+    state.table.baseY = safeTop + usableHeight * .88;
     state.table.topY = state.table.baseY - state.table.height;
 
-    state.radio.width = (assets.radio.naturalWidth || 188) * scale * .98;
-    state.radio.height = (assets.radio.naturalHeight || 116) * scale * .98;
-    state.radio.x = state.table.x + 5 * scale;
-    state.radio.y = state.table.topY - state.radio.height / 2 - 76 * scale;
+    state.radio.width = (assets.radio.naturalWidth || 188) * propScale * .98;
+    state.radio.height = (assets.radio.naturalHeight || 116) * propScale * .98;
+    state.radio.x = state.table.x + 5 * propScale;
+    state.radio.y = state.table.topY - state.radio.height / 2 - 76 * propScale;
     state.radio.velocityY = 0;
     state.radio.angle = -.04;
     state.radio.settled = false;
     state.radio.noteTimer = .18;
     state.radio.notes = [];
 
-    state.person.x = width * .85;
+    state.person.x = safeLeft + usableWidth * .85;
     state.person.baseY = state.table.baseY;
-    state.person.scale = clamp(height / 340, 1.7, 2.42);
+    state.person.scale = personScale;
   };
 
   const updateRadio = (delta: number) => {
@@ -184,6 +211,8 @@ export async function mountMenuScene(canvas: HTMLCanvasElement): Promise<MenuSce
   };
 
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+  window.visualViewport?.addEventListener('resize', resize);
   resize();
   frameId = requestAnimationFrame(frame);
 
@@ -192,6 +221,8 @@ export async function mountMenuScene(canvas: HTMLCanvasElement): Promise<MenuSce
       destroyed = true;
       cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('orientationchange', resize);
+      window.visualViewport?.removeEventListener('resize', resize);
     },
   };
 }

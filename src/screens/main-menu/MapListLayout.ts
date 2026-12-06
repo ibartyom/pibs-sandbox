@@ -7,6 +7,7 @@ export interface MapListLayoutElements {
 /** Повторяет геометрию карточек и свободной центральной полосы из прототипа. */
 export function attachMapListLayout(elements: MapListLayoutElements): () => void {
   const { mapList, playPanel, backButton } = elements;
+  let layoutFrame = 0;
 
   const syncCardGeometry = () => {
     const sampleThumb = mapList.querySelector<HTMLElement>('.map-card:not(.locked) .map-card-thumb');
@@ -41,12 +42,24 @@ export function attachMapListLayout(elements: MapListLayoutElements): () => void
     const gutter = freeWidth * .10;
     mapList.style.left = `${backEdge + gutter}px`;
     mapList.style.width = `${Math.max(0, freeWidth - gutter * 2)}px`;
-    requestAnimationFrame(syncCardGeometry);
+    syncCardGeometry();
   };
 
-  update();
-  window.addEventListener('resize', update);
-  void document.fonts?.ready.then(update);
+  const scheduleUpdate = () => {
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = requestAnimationFrame(update);
+  };
 
-  return () => window.removeEventListener('resize', update);
+  scheduleUpdate();
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('orientationchange', scheduleUpdate);
+  window.visualViewport?.addEventListener('resize', scheduleUpdate);
+  void document.fonts?.ready.then(scheduleUpdate);
+
+  return () => {
+    cancelAnimationFrame(layoutFrame);
+    window.removeEventListener('resize', scheduleUpdate);
+    window.removeEventListener('orientationchange', scheduleUpdate);
+    window.visualViewport?.removeEventListener('resize', scheduleUpdate);
+  };
 }
