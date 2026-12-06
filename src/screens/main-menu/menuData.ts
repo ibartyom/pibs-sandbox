@@ -5,12 +5,12 @@ export interface MapCardData {
   ariaLabel?: string;
 }
 
-export const arenaDescription = 'Выходи на арену и устрой такой беспредел, чтобы трибуны взорвались от восторга! Зрители уже на местах, да и бойцы не прочь помять друг другу кабины, уф! Спокойно отсюда уже точно никто не уйдет. Кстати, между нами девочками, это первая карта в PIBS Sandbox, так что покажи всем, на что способен';
+export const travinkiDescription = 'Травинки, земля и голубое небо. Это первая карта PIBS Sandbox — пока тут тихо и пусто, но мы это исправим. Осмотрись как следует: скоро здесь будет совсем не до прогулок';
 
 export const mainMenuMaps: readonly MapCardData[] = [
   {
-    title: 'Арена',
-    description: arenaDescription,
+    title: 'Травинки',
+    description: travinkiDescription,
   },
   {
     title: 'Скоро...',
